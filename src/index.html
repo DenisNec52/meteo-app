@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="Meteo di oggi, prossime 24 ore e 7 giorni per la città che scegli.">
+  <title>Meteo</title>
+  <link rel="stylesheet" href="/css/app.css">
+  <script type="module" src="/js/app.js"></script>
+</head>
+<body>
+  <a class="salta" href="#contenuto">Vai al contenuto</a>
+
+  <header class="intestazione">
+    <p class="marchio">Meteo</p>
+  </header>
+
+  <main id="contenuto" class="contenitore">
+    <section class="ricerca" aria-labelledby="titolo-ricerca">
+      <h1 id="titolo-ricerca" class="titolo-pagina">Che tempo fa?</h1>
+      <div class="campo-ricerca">
+        <label for="citta">Cerca una città</label>
+        <input id="citta" name="citta" type="text" autocomplete="off" spellcheck="false" role="combobox"
+               aria-autocomplete="list" aria-controls="suggerimenti" aria-expanded="false" placeholder="Es. Milano, Roma, Lisbona">
+        <ul id="suggerimenti" class="suggerimenti" role="listbox" aria-label="Suggerimenti" hidden></ul>
+      </div>
+      <button id="usa-posizione" type="button" class="bottone-secondario">Usa la mia posizione</button>
+      <p id="messaggio-ricerca" class="nota" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="preferiti" aria-labelledby="titolo-preferiti" hidden id="sezione-preferiti">
+      <h2 id="titolo-preferiti" class="titolo-sezione">Preferiti</h2>
+      <ul id="elenco-preferiti" class="elenco-preferiti"></ul>
+    </section>
+
+    <div id="stato" class="stato" role="status" aria-live="polite">
+      <p class="vuoto">Cerca una città per vedere le previsioni. Puoi salvarla tra i preferiti.</p>
+    </div>
+
+    <div id="banner" class="banner" role="alert" hidden></div>
+
+    <article id="previsione" class="previsione" hidden aria-labelledby="nome-luogo">
+      <header class="testata-luogo">
+        <div>
+          <h2 id="nome-luogo" class="nome-luogo"></h2>
+          <p id="dettaglio-luogo" class="nota"></p>
+        </div>
+        <button id="preferito" type="button" class="bottone-stella" aria-pressed="false">
+          <span aria-hidden="true">☆</span> <span id="testo-preferito">Salva</span>
+        </button>
+      </header>
+
+      <div class="riga-unita">
+        <p id="aggiornamento" class="nota"></p>
+        <div class="unita" role="group" aria-label="Unità di temperatura">
+          <button type="button" data-unita="C" aria-pressed="true">°C</button>
+          <button type="button" data-unita="F" aria-pressed="false">°F</button>
+        </div>
+      </div>
+
+      <section class="adesso" aria-labelledby="titolo-adesso">
+        <h3 id="titolo-adesso" class="titolo-sezione">Adesso</h3>
+        <div class="adesso-principale">
+          <div id="icona-adesso"></div>
+          <div>
+            <p id="temperatura-adesso" class="temperatura"></p>
+            <p id="descrizione-adesso" class="descrizione"></p>
+          </div>
+        </div>
+        <dl class="dati">
+          <div><dt>Percepita</dt><dd id="percepita"></dd></div>
+          <div><dt>Umidità</dt><dd id="umidita"></dd></div>
+          <div><dt>Vento</dt><dd id="vento"></dd></div>
+          <div><dt>Alba</dt><dd id="alba"></dd></div>
+          <div><dt>Tramonto</dt><dd id="tramonto"></dd></div>
+        </dl>
+      </section>
+
+      <section class="prossime-ore" aria-labelledby="titolo-ore">
+        <h3 id="titolo-ore" class="titolo-sezione">Prossime 24 ore</h3>
+        <p class="nota">Linea: temperatura. Barre: pioggia in mm. Orari del fuso della città: <span id="fuso"></span>.</p>
+        <div id="grafico" class="contenitore-grafico"></div>
+      </section>
+
+      <section class="sette-giorni" aria-labelledby="titolo-giorni">
+        <h3 id="titolo-giorni" class="titolo-sezione">Prossimi 7 giorni</h3>
+        <ol id="giorni" class="giorni"></ol>
+      </section>
+    </article>
+  </main>
+
+  <footer class="pie">
+    <p>Dati meteo: <a href="https://open-meteo.com/" rel="noopener noreferrer" target="_blank">Open-Meteo.com</a> (licenza CC BY 4.0).</p>
+  </footer>
+</body>
+</html>

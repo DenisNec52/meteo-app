@@ -266,7 +266,7 @@ section.sette-giorni {
 .giorni { margin: 0; padding: 0; list-style: none; display: grid; gap: 4px; }
 .giorno {
   display: grid;
-  grid-template-columns: 74px 40px 1fr auto;
+  grid-template-columns: 92px 40px 1fr auto;
   align-items: center;
   gap: 8px;
   min-height: 48px;
@@ -274,7 +274,7 @@ section.sette-giorni {
   border-top: 1px solid var(--bordo);
 }
 .giorno:first-child { border-top: none; }
-.giorno-nome { font-weight: 600; text-transform: capitalize; font-size: 0.95rem; }
+.giorno-nome { white-space: nowrap; font-weight: 600; text-transform: capitalize; font-size: 0.95rem; }
 .giorno-icona .icona { width: 32px; height: 32px; }
 .giorno-testo { color: var(--secondario); font-size: 0.9rem; min-width: 0; overflow-wrap: anywhere; }
 .giorno-temp { white-space: nowrap; font-variant-numeric: tabular-nums; }
@@ -292,3 +292,6 @@ section.sette-giorni {
   .dati { grid-template-columns: repeat(5, 1fr); }
   .temperatura { font-size: 3.6rem; }
 }
+
+.contenitore-marchio { max-width: 720px; margin-inline: auto; padding-inline: 16px; }
+.intestazione { padding-inline: 0; }

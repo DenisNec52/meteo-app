@@ -1,0 +1,16 @@
+{
+  "name": "meteo-app",
+  "version": "1.0.0",
+  "description": "App meteo con ricerca città, preferiti e dati salvati per l'uso offline",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "demo": "node server.js",
+    "test": "node --test"
+  },
+  "license": "UNLICENSED"
+}

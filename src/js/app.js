@@ -5,6 +5,7 @@ import { creaGraficoSvg } from './grafico.js';
 import { oraDi, giornoBreve, etaTesto } from './tempo.js';
 import { creaSequenza, prossimoIndice, attesaDebounce } from './ricerca.js';
 import { escapa } from './html.js';
+import { ESEMPI } from './esempi.js';
 import {
   salvaPrevisione, leggiPrevisione, leggiPreferiti, commutaPreferito, salvaPreferiti,
   unitaSalvata, salvaUnita, chiaveLuogo,
@@ -204,6 +205,17 @@ $('usa-posizione').addEventListener('click', () => {
   );
 });
 
+$('elenco-esempi').innerHTML = ESEMPI
+  .map((c, i) => `<li><button type="button" class="bottone-secondario" data-esempio="${i}">${escapa(c.nome)}</button></li>`)
+  .join('');
+$('elenco-esempi').addEventListener('click', (e) => {
+  const bottone = e.target.closest('[data-esempio]');
+  if (!bottone) return;
+  apriLuogo(ESEMPI[Number(bottone.dataset.esempio)]);
+  // I pulsanti spariscono: il focus va riportato su qualcosa che resta visibile.
+  campo.focus({ preventScroll: true });
+});
+
 // ---- Preferiti ----
 
 function disegnaPreferiti() {
@@ -328,6 +340,7 @@ async function apriLuogo(luogo) {
   stato.dati = null;
   stato.salvatoAt = null;
   $('previsione').hidden = true;
+  $('sezione-esempi').hidden = true;
   mostraBanner('');
   mostraStato('Carico le previsioni…');
   aggiornaStellaPreferito();

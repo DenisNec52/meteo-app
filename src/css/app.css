@@ -295,3 +295,25 @@ section.sette-giorni {
 
 .contenitore-marchio { max-width: 720px; margin-inline: auto; padding-inline: 16px; }
 .intestazione { padding-inline: 0; }
+
+.elenco-esempi { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0; padding: 0; list-style: none; }
+
+/* Animazioni di accompagnamento: brevi, solo per chi non ha chiesto meno movimento. */
+@keyframes sali { from { opacity: 0; translate: 0 10px; } }
+@keyframes galleggia { 50% { translate: 0 -5px; } }
+@keyframes scopri { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+@media (prefers-reduced-motion: no-preference) {
+  .previsione { animation: sali 320ms ease-out; }
+  /* Si ferma da sola dopo pochi secondi: niente movimento continuo. */
+  #icona-adesso { animation: galleggia 1.5s ease-in-out 3; }
+  .grafico-linea { animation: scopri 800ms ease-out; }
+  .giorno { animation: sali 280ms ease-out backwards; }
+  .giorno:nth-child(2) { animation-delay: 40ms; }
+  .giorno:nth-child(3) { animation-delay: 80ms; }
+  .giorno:nth-child(4) { animation-delay: 120ms; }
+  .giorno:nth-child(5) { animation-delay: 160ms; }
+  .giorno:nth-child(6) { animation-delay: 200ms; }
+  .giorno:nth-child(7) { animation-delay: 240ms; }
+  .bottone-secondario { transition: translate 120ms, background-color 160ms, border-color 160ms, color 160ms; }
+  .bottone-secondario:active { translate: 0 1px; }
+}

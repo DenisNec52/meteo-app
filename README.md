@@ -2,6 +2,10 @@
 
 App meteo nel browser: cerchi una città, vedi il tempo adesso, le prossime 24 ore e i 7 giorni successivi. Le città preferite restano salvate nel browser.
 
+**Online:** https://denis-meteo-app.onrender.com (la prima apertura può essere lenta: il server gratuito si addormenta).
+
+<img src="docs/schermata-pc.png" alt="Previsioni per Roma su computer" width="640"> <img src="docs/schermata-telefono.png" alt="Previsioni per Roma su telefono" width="185">
+
 ## Funzioni
 
 - Ricerca città con suggerimenti (con attesa di 300 ms tra una lettera e l'altra), navigabile con frecce, Invio ed Esc. Le risposte arrivate in ritardo vengono scartate.

@@ -16,3 +16,11 @@
 1. Provare su un telefono vero (posizione e preferiti).
 2. Aggiungere un test end-to-end leggero (per esempio con Playwright) se si vuole coprire il DOM.
 3. Valutare un interruttore del tema nell'intestazione.
+
+## Ramo `feat/cura-qualita` (24/12/2026, da unire in `main`)
+
+- 47 test superati. Pagine controllate con axe in Edge (390 px scuro, 1280 px chiaro): nessun difetto.
+- Animazioni leggere solo in CSS, spente con "riduci movimento".
+- CI su GitHub, mai ancora eseguita: parte alla prima pubblicazione.
+- Sei città pronte nella pagina iniziale (`src/js/esempi.js`).
+- Online su Render: https://denis-meteo-app.onrender.com

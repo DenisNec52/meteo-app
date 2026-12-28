@@ -13,7 +13,7 @@ API: Open-Meteo forecast and geocoding (free, no key). Show the required attribu
 
 ## COMMON RULES (all projects)
 #CTX
-- You work alone in this repository folder. Never read or write other folders. Portfolio project of a junior full stack developer; the code must be readable.
+- You work alone in this repository folder. Never read or write other folders. Portfolio project of a full stack developer; the code must be readable.
 - Windows 11, Node 26. In PowerShell use `npm.cmd`, not `npm`. No Python. No Docker. No system MongoDB: use `mongodb-memory-server` ^12.1.0 (binary already cached).
 #DO
 - ESM JavaScript. UI texts, comments, README, commit messages: Italian. Comments few, only the why.

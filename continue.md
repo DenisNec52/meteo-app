@@ -2,9 +2,10 @@
 
 ## Stato
 - Server statico, pagina, CSS e moduli JavaScript: completati.
-- Test automatici: 46 test su funzioni pure e server, tutti passati con `npm test`.
+- Test automatici: 47 test su funzioni pure e server, tutti passati con `npm test`.
 - Previsioni e geocoding verificati con le API reali di Open-Meteo (risposte registrate in `tests/fixtures/`).
 - `npm run demo` avviato e verificato su porta 4104 (risposte 200 e 404, CSP corretta), poi fermato.
+- `feat/cura-qualita` è unito in `main`; CI passata. Il sito risponde online; il 30/12 è stata provata solo la risposta, non le funzioni.
 
 ## Cosa manca
 - Prove su telefono vero e con lettore di schermo. Fatte il 24/12/2026 in Edge: 390 px chiaro e 1366 px scuro, ricerca da tastiera, uso senza rete.
@@ -17,10 +18,9 @@
 2. Aggiungere un test end-to-end leggero (per esempio con Playwright) se si vuole coprire il DOM.
 3. Valutare un interruttore del tema nell'intestazione.
 
-## Ramo `feat/cura-qualita` (24/12/2026, da unire in `main`)
+## Note `feat/cura-qualita` (24/12/2026, unito in `main`)
 
 - 47 test superati. Pagine controllate con axe in Edge (390 px scuro, 1280 px chiaro): nessun difetto.
 - Animazioni leggere solo in CSS, spente con "riduci movimento".
-- CI su GitHub, mai ancora eseguita: parte alla prima pubblicazione.
 - Sei città pronte nella pagina iniziale (`src/js/esempi.js`).
 - Online su Render: https://denis-meteo-app.onrender.com
